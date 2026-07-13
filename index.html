@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shaik Mehanaz · Portfolio</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body>
+
+    <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+    <div class="shell">
+
+        <header class="header">
+            <div class="header-left">
+                <button class="hamburger" id="hamburger" onclick="toggleSidebar()" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="logo">SM<span class="logo-dot">.</span></div>
+            </div>
+
+            <nav class="header-nav" id="headerNav">
+                <a href="#" class="nav-link active" data-section="home">Home</a>
+                <a href="#" class="nav-link" data-section="about">About</a>
+                <a href="#" class="nav-link" data-section="projects">Projects</a>
+                <a href="#" class="nav-link" data-section="certificates">Certificates</a>
+                <a href="#" class="nav-link" data-section="resume">Resume</a>
+                <a href="#" class="nav-link" data-section="contact">Contact</a>
+            </nav>
+
+            <div class="header-right">
+                <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle theme">
+                    <i class="fa-solid fa-moon" id="themeIcon"></i>
+                </button>
+                <a href="#" class="btn btn-primary" onclick="navigate('contact')">Hire Me</a>
+            </div>
+        </header>
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-bg"></div>
+            <div class="sidebar-inner">
+
+                <div class="profile-card">
+                    <div class="avatar-wrap">
+                        <div class="avatar">SM</div>
+                        <div class="avatar-ring"></div>
+                    </div>
+                    <h2 class="profile-name">Shaik Mehanaz</h2>
+                    <p class="profile-role">B.Tech Student · 3rd Year</p>
+                    <p class="profile-college">Computer Science & Engineering</p>
+                    <div class="status-badge">
+                        <span class="status-dot"></span> Open to opportunities
+                    </div>
+                </div>
+
+                <div class="sidebar-info">
+                    <div class="info-row"><i class="fa-solid fa-location-dot"></i><span>Hyderabad, India</span></div>
+                    <div class="info-row"><i class="fa-solid fa-graduation-cap"></i><span>B.Tech CSE · 2022–2026</span>
+                    </div>
+                    <div class="info-row"><i class="fa-solid fa-envelope"></i><span>mehanaz@email.com</span></div>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <a href="#" class="snav-link active" data-section="home"><i
+                            class="fa-solid fa-house"></i><span>Home</span></a>
+                    <a href="#" class="snav-link" data-section="about"><i
+                            class="fa-solid fa-user"></i><span>About</span></a>
+                    <a href="#" class="snav-link" data-section="projects"><i
+                            class="fa-solid fa-folder-open"></i><span>Projects</span></a>
+                    <a href="#" class="snav-link" data-section="certificates"><i
+                            class="fa-solid fa-certificate"></i><span>Certificates</span></a>
+                    <a href="#" class="snav-link" data-section="resume"><i
+                            class="fa-solid fa-file-lines"></i><span>Resume</span></a>
+                    <a href="#" class="snav-link" data-section="contact"><i
+                            class="fa-solid fa-paper-plane"></i><span>Contact</span></a>
+                </nav>
+
+                <div class="sidebar-socials">
+                    <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+
+            </div>
+        </aside>
+
+        <main class="main" id="mainContent">
+
+            <section class="section active" id="sec-home">
+
+                <div class="hero">
+                    <div class="hero-text">
+                        <p class="hero-eyebrow"><i class="fa-solid fa-wave-square"></i> Hello, World!</p>
+                        <h1 class="hero-title">
+                            I'm <em>Shaik Mehanaz</em>,<br>
+                            a passionate<br>
+                            <span class="typewriter" id="typewriter"></span>
+                        </h1>
+                        <p class="hero-desc">
+                            A dedicated B.Tech Computer Science student in my 3rd year, building solutions that matter —
+                            from AI-powered tools to government-grade applications. I love turning complex problems into
+                            clean, impactful software.
+                        </p>
+                        <div class="hero-actions">
+                            <button class="btn btn-primary" onclick="navigate('projects')">
+                                <i class="fa-solid fa-folder-open"></i> View Projects
+                            </button>
+                            <button class="btn btn-ghost" onclick="navigate('resume')">
+                                <i class="fa-solid fa-download"></i> Download Resume
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="hero-card-float">
+                            <div class="hc-icon"><i class="fa-solid fa-code"></i></div>
+                            <div>
+                                <div class="hc-title">Full-Stack Dev</div>
+                                <div class="hc-sub">Web & App Projects</div>
+                            </div>
+                        </div>
+                        <div class="hero-card-float hc-delay">
+                            <div class="hc-icon"><i class="fa-solid fa-brain"></i></div>
+                            <div>
+                                <div class="hc-title">AI / ML</div>
+                                <div class="hc-sub">Resume AI & more</div>
+                            </div>
+                        </div>
+                        <div class="hero-card-float hc-delay2">
+                            <div class="hc-icon"><i class="fa-solid fa-leaf"></i></div>
+                            <div>
+                                <div class="hc-title">Gov Solutions</div>
+                                <div class="hc-sub">Waste Management App</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-num">5+</div>
+                        <div class="stat-label">Projects Built</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num">3rd</div>
+                        <div class="stat-label">Year B.Tech</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num">2</div>
+                        <div class="stat-label">Gov Applications</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num">AI</div>
+                        <div class="stat-label">Specialisation</div>
+                    </div>
+                </div>
+
+                <div class="skills-section">
+                    <h2 class="sec-title">Technical Skills</h2>
+                    <div class="skills-grid" id="skillsGrid">
+                        <div class="skill-item">
+                            <div class="skill-top"><span>Python</span><span>88%</span></div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" data-w="88"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-top"><span>HTML / CSS</span><span>92%</span></div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" data-w="92"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-top"><span>JavaScript</span><span>80%</span></div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" data-w="80"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-top"><span>Java</span><span>75%</span></div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" data-w="75"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-top"><span>Machine Learning</span><span>70%</span></div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" data-w="70"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-top"><span>SQL / MySQL</span><span>78%</span></div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" data-w="78"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="section" id="sec-about">
+                <div class="section-header">
+                    <h1>About <em>Me</em></h1>
+                    <p>Get to know the person behind the projects.</p>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-text">
+                        <p>Hi! I'm <strong>Shaik Mehanaz</strong>, a Computer Science & Engineering student at my 3rd
+                            year of B.Tech. I'm passionate about leveraging technology to solve real-world problems —
+                            especially in the domains of Artificial Intelligence, Web Development, and Government/civic
+                            tech.</p>
+                        <p>My journey in tech started with curiosity about how software shapes daily life. That
+                            curiosity quickly evolved into building projects — starting with basic web pages, and now
+                            shipping AI-integrated applications and government-grade systems.</p>
+                        <p>I believe in clean code, meaningful UX, and technology that actually helps people. When I'm
+                            not coding, you'll find me exploring new tools, contributing to discussions on AI ethics, or
+                            mentoring fellow students.</p>
+
+                        <div class="about-highlights">
+                            <div class="highlight"><i class="fa-solid fa-rocket"></i>
+                                <div><strong>Fast Learner</strong><span>Adapts quickly to new tech stacks and
+                                        domains</span></div>
+                            </div>
+                            <div class="highlight"><i class="fa-solid fa-users"></i>
+                                <div><strong>Team Player</strong><span>Thrives in collaborative, cross-functional
+                                        environments</span></div>
+                            </div>
+                            <div class="highlight"><i class="fa-solid fa-lightbulb"></i>
+                                <div><strong>Problem Solver</strong><span>Loves breaking complex problems into simple
+                                        solutions</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-details">
+                        <div class="detail-card">
+                            <h3><i class="fa-solid fa-graduation-cap"></i> Education</h3>
+                            <div class="edu-item">
+                                <div class="edu-degree">B.Tech in Computer Science & Engineering</div>
+                                <div class="edu-college">XYZ Engineering College, Hyderabad</div>
+                                <div class="edu-year">2022 – 2026 (Current: 3rd Year)</div>
+                            </div>
+                            <div class="edu-item">
+                                <div class="edu-degree">Intermediate (MPC / MEC)</div>
+                                <div class="edu-college">Hyderabad, Telangana</div>
+                                <div class="edu-year">2020 – 2022</div>
+                            </div>
+                        </div>
+
+                        <div class="detail-card">
+                            <h3><i class="fa-solid fa-heart"></i> Interests</h3>
+                            <div class="interest-tags">
+                                <span>Artificial Intelligence</span>
+                                <span>Web Development</span>
+                                <span>Civic Technology</span>
+                                <span>Open Source</span>
+                                <span>UI/UX Design</span>
+                                <span>Data Science</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="sec-projects">
+                <div class="section-header">
+                    <h1>My <em>Projects</em></h1>
+                    <p>Real problems, real solutions — built from scratch.</p>
+                </div>
+
+                <div class="project-grid">
+
+                    <div class="project-card featured">
+                        <div class="project-badge">Featured</div>
+                        <div class="project-icon"><i class="fa-solid fa-robot"></i></div>
+                        <h3>Resume AI Technology</h3>
+                        <p>An intelligent resume builder and analyser powered by AI. It parses job descriptions, scores
+                            resumes against them, suggests improvements, and auto-generates tailored resume content —
+                            helping students and professionals land better opportunities.</p>
+                        <div class="project-tech">
+                            <span>Python</span><span>NLP</span><span>Machine
+                                Learning</span><span>Flask</span><span>HTML/CSS</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="plink"><i class="fa-brands fa-github"></i> Source Code</a>
+                            <a href="#" class="plink plink-live"><i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                Live Demo</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card featured">
+                        <div class="project-badge gov">Government</div>
+                        <div class="project-icon"><i class="fa-solid fa-recycle"></i></div>
+                        <h3>Smart Waste Management System</h3>
+                        <p>A government-grade civic application that enables citizens to report waste dumps, track
+                            collection schedules, and lets municipal authorities manage resources efficiently. Built
+                            with a mobile-first approach for accessibility across all demographics.</p>
+                        <div class="project-tech">
+                            <span>Java</span><span>Android</span><span>MySQL</span><span>REST API</span><span>Google
+                                Maps</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="plink"><i class="fa-brands fa-github"></i> Source Code</a>
+                            <a href="#" class="plink plink-live"><i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                Live Demo</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <h3>Student Result Portal</h3>
+                        <p>A web portal for college students to check results, download grade cards, and track CGPA
+                            progression across semesters. Features role-based login for students and faculty.</p>
+                        <div class="project-tech">
+                            <span>PHP</span><span>MySQL</span><span>HTML</span><span>CSS</span><span>JavaScript</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="plink"><i class="fa-brands fa-github"></i> Source Code</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-icon"><i class="fa-solid fa-chart-line"></i></div>
+                        <h3>Expense Tracker App</h3>
+                        <p>A personal finance management app with category-wise expense tracking, monthly summaries,
+                            budget alerts, and visual charts — built for students managing limited budgets.</p>
+                        <div class="project-tech">
+                            <span>JavaScript</span><span>Chart.js</span><span>LocalStorage</span><span>CSS Grid</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="plink"><i class="fa-brands fa-github"></i> Source Code</a>
+                            <a href="#" class="plink plink-live"><i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                Live Demo</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <h3>Cyber Awareness Quiz Platform</h3>
+                        <p>An interactive quiz-based platform to educate students on cybersecurity best practices.
+                            Features timed quizzes, leaderboards, and detailed explanations for each answer.</p>
+                        <div class="project-tech">
+                            <span>Python</span><span>Django</span><span>SQLite</span><span>Bootstrap</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="plink"><i class="fa-brands fa-github"></i> Source Code</a>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="section" id="sec-certificates">
+                <div class="section-header">
+                    <h1>My <em>Certificates</em></h1>
+                    <p>Courses and credentials that shaped my skills.</p>
+                </div>
+
+                <div class="cert-grid">
+
+                    <div class="cert-card">
+                        <div class="cert-logo python"><i class="fa-brands fa-python"></i></div>
+                        <div class="cert-body">
+                            <h3>Python for Everybody</h3>
+                            <p class="cert-issuer"><i class="fa-solid fa-building"></i> Coursera · University of
+                                Michigan</p>
+                            <p class="cert-date"><i class="fa-solid fa-calendar"></i> 2023</p>
+                            <a href="#" class="cert-link">View Certificate <i
+                                    class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="cert-card">
+                        <div class="cert-logo ml"><i class="fa-solid fa-brain"></i></div>
+                        <div class="cert-body">
+                            <h3>Machine Learning Fundamentals</h3>
+                            <p class="cert-issuer"><i class="fa-solid fa-building"></i> NPTEL · IIT Madras</p>
+                            <p class="cert-date"><i class="fa-solid fa-calendar"></i> 2023</p>
+                            <a href="#" class="cert-link">View Certificate <i
+                                    class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="cert-card">
+                        <div class="cert-logo web"><i class="fa-solid fa-code"></i></div>
+                        <div class="cert-body">
+                            <h3>Responsive Web Design</h3>
+                            <p class="cert-issuer"><i class="fa-solid fa-building"></i> freeCodeCamp</p>
+                            <p class="cert-date"><i class="fa-solid fa-calendar"></i> 2022</p>
+                            <a href="#" class="cert-link">View Certificate <i
+                                    class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="cert-card">
+                        <div class="cert-logo cloud"><i class="fa-solid fa-cloud"></i></div>
+                        <div class="cert-body">
+                            <h3>Cloud Computing Essentials</h3>
+                            <p class="cert-issuer"><i class="fa-solid fa-building"></i> AWS Academy</p>
+                            <p class="cert-date"><i class="fa-solid fa-calendar"></i> 2024</p>
+                            <a href="#" class="cert-link">View Certificate <i
+                                    class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="cert-card">
+                        <div class="cert-logo sql"><i class="fa-solid fa-database"></i></div>
+                        <div class="cert-body">
+                            <h3>SQL & Database Design</h3>
+                            <p class="cert-issuer"><i class="fa-solid fa-building"></i> HackerRank</p>
+                            <p class="cert-date"><i class="fa-solid fa-calendar"></i> 2023</p>
+                            <a href="#" class="cert-link">View Certificate <i
+                                    class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="cert-card">
+                        <div class="cert-logo java"><i class="fa-brands fa-java"></i></div>
+                        <div class="cert-body">
+                            <h3>Java Programming Masterclass</h3>
+                            <p class="cert-issuer"><i class="fa-solid fa-building"></i> Udemy</p>
+                            <p class="cert-date"><i class="fa-solid fa-calendar"></i> 2024</p>
+                            <a href="#" class="cert-link">View Certificate <i
+                                    class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="section" id="sec-resume">
+                <div class="section-header">
+                    <h1>My <em>Resume</em></h1>
+                    <p>A snapshot of my academic journey and technical experience.</p>
+                </div>
+
+                <div class="resume-actions">
+                    <button class="btn btn-primary" onclick="window.open('resume.html','_blank')">
+                        <i class="fa-solid fa-eye"></i> View Full Resume
+                    </button>
+                    <button class="btn btn-ghost" onclick="alert('Download will be available soon!')">
+                        <i class="fa-solid fa-download"></i> Download PDF
+                    </button>
+                </div>
+
+                <div class="resume-preview">
+
+                    <div class="resume-col">
+                        <h3 class="resume-group-title"><i class="fa-solid fa-graduation-cap"></i> Education</h3>
+                        <div class="timeline">
+                            <div class="tl-item">
+                                <div class="tl-dot"></div>
+                                <div class="tl-body">
+                                    <div class="tl-row">
+                                        <h4>B.Tech – CSE</h4><span class="tl-year">2022–2026</span>
+                                    </div>
+                                    <p>XYZ Engineering College, Hyderabad</p>
+                                    <div class="tag-row"><span class="tag">Current: 3rd Year</span><span
+                                            class="tag">CGPA: 8.2</span></div>
+                                </div>
+                            </div>
+                            <div class="tl-item">
+                                <div class="tl-dot"></div>
+                                <div class="tl-body">
+                                    <div class="tl-row">
+                                        <h4>Intermediate</h4><span class="tl-year">2020–2022</span>
+                                    </div>
+                                    <p>Hyderabad, Telangana</p>
+                                    <div class="tag-row"><span class="tag">Score: 92%</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3 class="resume-group-title" style="margin-top:28px"><i class="fa-solid fa-star"></i> Core
+                            Skills</h3>
+                        <div class="tag-row flex-wrap">
+                            <span class="tag">Python</span><span class="tag">Java</span><span
+                                class="tag">JavaScript</span>
+                            <span class="tag">HTML/CSS</span><span class="tag">MySQL</span><span class="tag">Machine
+                                Learning</span>
+                            <span class="tag">Flask</span><span class="tag">Android Dev</span><span class="tag">REST
+                                APIs</span>
+                        </div>
+                    </div>
+
+                    <div class="resume-col">
+                        <h3 class="resume-group-title"><i class="fa-solid fa-folder"></i> Key Projects</h3>
+                        <div class="resume-project">
+                            <h4>Resume AI Technology</h4>
+                            <p>AI-powered resume builder and job-match analyser using NLP and ML models.</p>
+                        </div>
+                        <div class="resume-project">
+                            <h4>Smart Waste Management System</h4>
+                            <p>Government civic app for waste reporting, tracking, and resource allocation.</p>
+                        </div>
+                        <div class="resume-project">
+                            <h4>Student Result Portal</h4>
+                            <p>Role-based web portal for academic result management and CGPA tracking.</p>
+                        </div>
+
+                        <h3 class="resume-group-title" style="margin-top:28px"><i class="fa-solid fa-trophy"></i>
+                            Achievements</h3>
+                        <ul class="achieve-list">
+                            <li><i class="fa-solid fa-check-circle"></i> Developed government-grade civic tech
+                                application</li>
+                            <li><i class="fa-solid fa-check-circle"></i> 6 professional certifications from NPTEL,
+                                Coursera, AWS</li>
+                            <li><i class="fa-solid fa-check-circle"></i> Active participant in college hackathons</li>
+                            <li><i class="fa-solid fa-check-circle"></i> Built AI project during 2nd year of B.Tech</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="section" id="sec-contact">
+                <div class="section-header">
+                    <h1>Get In <em>Touch</em></h1>
+                    <p>Have a project idea, collaboration, or just want to say hi? I'd love to hear from you.</p>
+                </div>
+
+                <div class="contact-wrap">
+                    <div class="contact-left">
+                        <p class="contact-intro">I'm currently available for internships, freelance work, and exciting
+                            student projects. Feel free to reach out!</p>
+
+                        <div class="contact-cards">
+                            <div class="contact-card">
+                                <div class="cc-icon"><i class="fa-solid fa-envelope"></i></div>
+                                <div>
+                                    <div class="cc-label">Email</div>
+                                    <div class="cc-val">shaikmehanaz@email.com</div>
+                                </div>
+                            </div>
+                            <div class="contact-card">
+                                <div class="cc-icon"><i class="fa-solid fa-location-dot"></i></div>
+                                <div>
+                                    <div class="cc-label">Location</div>
+                                    <div class="cc-val">Hyderabad, Telangana, India</div>
+                                </div>
+                            </div>
+                            <div class="contact-card">
+                                <div class="cc-icon"><i class="fa-brands fa-linkedin"></i></div>
+                                <div>
+                                    <div class="cc-label">LinkedIn</div>
+                                    <div class="cc-val">linkedin.com/in/shaikmehanaz</div>
+                                </div>
+                            </div>
+                            <div class="contact-card">
+                                <div class="cc-icon"><i class="fa-brands fa-github"></i></div>
+                                <div>
+                                    <div class="cc-label">GitHub</div>
+                                    <div class="cc-val">github.com/shaikmehanaz</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form class="contact-form" id="contactForm" onsubmit="submitForm(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fname">Your Name</label>
+                                <input type="text" id="fname" placeholder="e.g. Ravi Kumar" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="femail">Email Address</label>
+                                <input type="email" id="femail" placeholder="ravi@example.com" required />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="fsubject">Subject</label>
+                            <input type="text" id="fsubject" placeholder="Internship / Project Collab / Just Hello" />
+                        </div>
+                        <div class="form-group">
+                            <label for="fmsg">Message</label>
+                            <textarea id="fmsg" placeholder="Tell me about your idea or opportunity…"
+                                required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" id="submitBtn">
+                            <i class="fa-solid fa-paper-plane"></i> Send Message
+                        </button>
+                        <div class="form-success" id="formSuccess">
+                            <i class="fa-solid fa-circle-check"></i> Message sent! I'll get back to you within 24 hours.
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="footer">
+            <span>© 2024 Shaik Mehanaz · B.Tech CSE · Hyderabad</span>
+            <div class="footer-socials">
+                <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

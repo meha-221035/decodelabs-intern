@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resume — Shaik Mehanaz</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        :root {
+            --accent: #7c6fff;
+            --accent2: #c084fc;
+        }
+
+        [data-theme="dark"] {
+            --bg: #0d1117;
+            --surface: #1c2230;
+            --border: #2d3748;
+            --text: #e8edf5;
+            --text2: #a8b3c8;
+            --tag-bg: #1e2a45;
+        }
+
+        [data-theme="light"] {
+            --bg: #f0f4ff;
+            --surface: #ffffff;
+            --border: #dde3f0;
+            --text: #1a1f2e;
+            --text2: #4a5568;
+            --tag-bg: #ede9ff;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            transition: background 0.25s, color 0.25s;
+        }
+
+        /* top bar */
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 32px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .topbar a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .topbar-right {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 20px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.22s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.88;
+        }
+
+        .btn-ghost {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* resume paper */
+        .resume-wrap {
+            max-width: 820px;
+            margin: 36px auto;
+            padding: 0 20px 60px;
+        }
+
+        .paper {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        /* header band */
+        .r-header {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            padding: 36px 40px;
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .r-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+        }
+
+        .r-role {
+            font-size: 1rem;
+            opacity: 0.85;
+            margin-top: 4px;
+        }
+
+        .r-contact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .r-contact-list li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.82rem;
+            opacity: 0.9;
+        }
+
+        /* body */
+        .r-body {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 0;
+        }
+
+        .r-col {
+            padding: 32px 32px;
+        }
+
+        .r-col:first-child {
+            border-right: 1px solid var(--border);
+        }
+
+        .r-section {
+            margin-bottom: 28px;
+        }
+
+        .r-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .r-section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--accent);
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--accent);
+            margin-bottom: 16px;
+        }
+
+        /* edu */
+        .edu-block {
+            margin-bottom: 14px;
+        }
+
+        .edu-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .edu-deg {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .edu-clg {
+            font-size: 0.8rem;
+            color: var(--text2);
+            margin-top: 2px;
+        }
+
+        .edu-yr {
+            font-size: 0.72rem;
+            color: var(--accent);
+            margin-top: 3px;
+        }
+
+        /* skills */
+        .r-skill {
+            margin-bottom: 10px;
+        }
+
+        .r-skill-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            margin-bottom: 5px;
+            color: var(--text2);
+        }
+
+        .r-skill-label span:last-child {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .r-bar {
+            height: 5px;
+            background: var(--border);
+            border-radius: 3px;
+        }
+
+        .r-fill {
+            height: 100%;
+            border-radius: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+        }
+
+        /* tags */
+        .r-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .r-tag {
+            font-size: 0.68rem;
+            font-weight: 500;
+            padding: 3px 9px;
+            border-radius: 20px;
+            background: var(--tag-bg);
+            color: var(--accent);
+        }
+
+        /* project / experience entries */
+        .r-entry {
+            margin-bottom: 18px;
+        }
+
+        .r-entry:last-child {
+            margin-bottom: 0;
+        }
+
+        .r-entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-bottom: 5px;
+        }
+
+        .r-entry-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .r-entry-date {
+            font-size: 0.7rem;
+            color: var(--accent);
+            white-space: nowrap;
+        }
+
+        .r-entry p {
+            font-size: 0.78rem;
+            color: var(--text2);
+            line-height: 1.6;
+        }
+
+        /* achievements */
+        .r-ach-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .r-ach-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 0.8rem;
+            color: var(--text2);
+        }
+
+        .r-ach-list li i {
+            color: #4ade80;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        /* print */
+        @media print {
+            body {
+                background: #fff;
+                color: #000;
+            }
+
+            .topbar {
+                display: none;
+            }
+
+            .paper {
+                box-shadow: none;
+                border: none;
+            }
+
+            .r-header {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .r-body {
+                grid-template-columns: 1fr;
+            }
+
+            .r-col:first-child {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .r-header {
+                padding: 24px;
+            }
+
+            .r-name {
+                font-size: 1.6rem;
+            }
+
+            .topbar {
+                padding: 12px 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="topbar">
+        <a href="index.html"><i class="fa-solid fa-arrow-left"></i> Back to Portfolio</a>
+        <div class="topbar-right">
+            <button class="btn btn-ghost" onclick="toggleTheme()">
+                <i class="fa-solid fa-moon" id="themeIcon"></i> Theme
+            </button>
+            <button class="btn btn-primary" onclick="window.print()">
+                <i class="fa-solid fa-print"></i> Print / PDF
+            </button>
+        </div>
+    </div>
+
+    <div class="resume-wrap">
+        <div class="paper">
+
+            <!-- Header -->
+            <div class="r-header">
+                <div>
+                    <div class="r-name">Shaik Mehanaz</div>
+                    <div class="r-role">B.Tech CSE Student · Full-Stack & AI Developer</div>
+                </div>
+                <ul class="r-contact-list">
+                    <li><i class="fa-solid fa-envelope"></i> shaikmehanaz@email.com</li>
+                    <li><i class="fa-solid fa-location-dot"></i> Hyderabad, Telangana, India</li>
+                    <li><i class="fa-brands fa-github"></i> github.com/shaikmehanaz</li>
+                    <li><i class="fa-brands fa-linkedin"></i> linkedin.com/in/shaikmehanaz</li>
+                </ul>
+            </div>
+
+            <!-- Body -->
+            <div class="r-body">
+
+                <!-- Left column -->
+                <div class="r-col">
+
+                    <!-- Education -->
+                    <div class="r-section">
+                        <div class="r-section-title"><i class="fa-solid fa-graduation-cap"></i> Education</div>
+                        <div class="edu-block">
+                            <div class="edu-deg">B.Tech — Computer Science & Engineering</div>
+                            <div class="edu-clg">XYZ Engineering College, Hyderabad</div>
+                            <div class="edu-yr">2022 – 2026 &nbsp;·&nbsp; Current: 3rd Year &nbsp;·&nbsp; CGPA: 8.2
+                            </div>
+                        </div>
+                        <div class="edu-block">
+                            <div class="edu-deg">Intermediate (MPC)</div>
+                            <div class="edu-clg">Board of Intermediate, Telangana</div>
+                            <div class="edu-yr">2020 – 2022 &nbsp;·&nbsp; 92%</div>
+                        </div>
+                        <div class="edu-block">
+                            <div class="edu-deg">SSC</div>
+                            <div class="edu-clg">Hyderabad, Telangana</div>
+                            <div class="edu-yr">2019 – 2020 &nbsp;·&nbsp; 95%</div>
+                        </div>
+                    </div>
+
+                    <!-- Technical Skills -->
+                    <div class="r-section">
+                        <div class="r-section-title"><i class="fa-solid fa-code"></i> Technical Skills</div>
+                        <div class="r-skill">
+                            <div class="r-skill-label"><span>Python</span><span>88%</span></div>
+                            <div class="r-bar">
+                                <div class="r-fill" style="width:88%"></div>
+                            </div>
+                        </div>
+                        <div class="r-skill">
+                            <div class="r-skill-label"><span>HTML / CSS</span><span>92%</span></div>
+                            <div class="r-bar">
+                                <div class="r-fill" style="width:92%"></div>
+                            </div>
+                        </div>
+                        <div class="r-skill">
+                            <div class="r-skill-label"><span>JavaScript</span><span>80%</span></div>
+                            <div class="r-bar">
+                                <div class="r-fill" style="width:80%"></div>
+                            </div>
+                        </div>
+                        <div class="r-skill">
+                            <div class="r-skill-label"><span>Java</span><span>75%</span></div>
+                            <div class="r-bar">
+                                <div class="r-fill" style="width:75%"></div>
+                            </div>
+                        </div>
+                        <div class="r-skill">
+                            <div class="r-skill-label"><span>Machine Learning</span><span>70%</span></div>
+                            <div class="r-bar">
+                                <div class="r-fill" style="width:70%"></div>
+                            </div>
+                        </div>
+                        <div class="r-skill">
+                            <div class="r-skill-label"><span>SQL / MySQL</span><span>78%</span></div>
+                            <div class="r-bar">
+                                <div class="r-fill" style="width:78%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tools -->
+                    <div class="r-section">
+                        <div class="r-section-title"><i class="fa-solid fa-wrench"></i> Tools & Frameworks</div>
+                        <div class="r-tags">
+                            <span class="r-tag">Flask</span>
+                            <span class="r-tag">Android Studio</span>
+                            <span class="r-tag">Git / GitHub</span>
+                            <span class="r-tag">VS Code</span>
+                            <span class="r-tag">REST APIs</span>
+                            <span class="r-tag">Google Maps API</span>
+                            <span class="r-tag">Chart.js</span>
+                            <span class="r-tag">Bootstrap</span>
+                            <span class="r-tag">Django</span>
+                            <span class="r-tag">NumPy / Pandas</span>
+                        </div>
+                    </div>
+
+                    <!-- Certifications -->
+                    <div class="r-section">
+                        <div class="r-section-title"><i class="fa-solid fa-certificate"></i> Certifications</div>
+                        <ul class="r-ach-list">
+                            <li><i class="fa-solid fa-check-circle"></i>Python for Everybody — Coursera, U of Michigan
+                            </li>
+                            <li><i class="fa-solid fa-check-circle"></i>Machine Learning Fundamentals — NPTEL, IIT
+                                Madras</li>
+                            <li><i class="fa-solid fa-check-circle"></i>Responsive Web Design — freeCodeCamp</li>
+                            <li><i class="fa-solid fa-check-circle"></i>Cloud Computing Essentials — AWS Academy</li>
+                            <li><i class="fa-solid fa-check-circle"></i>SQL & Database Design — HackerRank</li>
+                            <li><i class="fa-solid fa-check-circle"></i>Java Programming — Udemy</li>
+                        </ul>
+                    </div>
+
+                </div><!-- /left col -->
+
+                <!-- Right column -->
+                <div class="r-col">
+
+                    <!-- Objective -->
+                    <div class="r-section">
+                        <div class="r-section-title"><i class="fa-solid fa-bullseye"></i> Objective</div>
+                        <p style="font-size:0.82rem;color:var(--text2);line-height:1.7">
+                            Enthusiastic B.Tech CSE student with hands-on experience in AI, web development, and
+                            government-grade application development. Seeking internship and project opportunities where
+                            I can apply my skills in Python, JavaScript, and Machine Learning to build meaningful,
+                            user-centered solutions.
+                        </p>
+                    </div>
+
+                    <!-- Projects -->
+                    <div class="r-section">
+                        <div class="r-section-title"><i class="fa-solid fa-folder-open"></i> Projects</div>
+
+                        <div class="r-entry">
+                            <div class="r-entry-header">
+                                <span class="r-entry-title">Resume AI Technology</span>
+                                <span class="r-entry-date">2024</span>
+                            </div>
+                            <p>AI-powered resume builder and analyser using NLP and ML. Scores resumes against job
+                                descriptions, provides improvement suggestions, and generates tailored content
+                                automatically.</p>
+                            <div class="r-tags" style="margin-top:8px">
+                                <span class="r-tag">Python</span><span class="r-tag">NLP</span><span
+                                    class="r-tag">Flask</span><span class="r-tag">ML</span>
+                            </div>
+                        </div>
+
+                        <div class="r-entry">
+                            <div class="r-entry-header">
+                                <span class="r-entry-title">Smart Waste Management System</span>
+                                <span class="r-entry-date">2023</span>
+                            </div>
+                            <p>Government-grade civic application for waste reporting, GPS-based tracking of waste
+                                collection vehicles, and municipal resource management. Built for accessibility across
+                                demographics.</p>
+                            <div class="r-tags" style="margin-top:8px">
+                                <span class="r-tag">Java</span><span class="r-tag">Android</span><span
+                                    class="r-tag">MySQL</span><span class="r-tag">Maps API</span>
+                            </div>
+                        </div>
+
+                        <div class="r-entry">
+                            <div class="r-entry-header">
+                                <span class="r-entry-title">Student Result Portal</span>
+                                <span class="r-entry-date">2023</span>
+                            </div>
+                            <p>Role-based web portal for academic result management, grade card downloads, and CGPA
+                                progression tracking for students and faculty.</p>
+                            <div class="r-tags" style="margin-top:8px">
+                                <span class="r-tag">PHP</span><span class="r-tag">MySQL</span><span
+                                    class="r-tag">HTML/CSS</span>
+                            </div>
+                        </div>
+
+                        <div class="r-entry">
+                            <div class="r-entry-header">
+                                <span class="r-entry-title">Expense Tracker App</span>
+                                <span class="r-entry-date">2024</span>
+                            </div>
+                            <p>Personal finance management app with category-wise tracking, budget alerts, and visual
+                                charts built for students.</p>
+                            <div class="r-tags" style="margin-top:8px">
+                                <span class="r-tag">JavaScript</span><span class="r-tag">Chart.js</span><span
+                                    class="r-tag">CSS Grid</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Achievements -->
+                    <div class="r-section">
+                        <div class="r-section-title"><i class="fa-solid fa-trophy"></i> Achievements & Activities</div>
+                        <ul class="r-ach-list">
+                            <li><i class="fa-solid fa-check-circle"></i> Developed a government-grade civic tech waste
+                                management app</li>
+                            <li><i class="fa-solid fa-check-circle"></i> Built and deployed an AI-powered resume
+                                analyser during 2nd year</li>
+                            <li><i class="fa-solid fa-check-circle"></i> Completed 6 professional certifications from
+                                NPTEL, Coursera, AWS</li>
+                            <li><i class="fa-solid fa-check-circle"></i> Active participant in college-level hackathons
+                                and tech fests</li>
+                            <li><i class="fa-solid fa-check-circle"></i> Member of the college Coding Club and AI/ML
+                                interest group</li>
+                        </ul>
+                    </div>
+
+                    <!-- Languages -->
+                    <div class="r-section">
+                        <div class="r-section-title"><i class="fa-solid fa-language"></i> Languages</div>
+                        <div class="r-tags">
+                            <span class="r-tag">Telugu (Native)</span>
+                            <span class="r-tag">English (Fluent)</span>
+                            <span class="r-tag">Hindi (Working)</span>
+                        </div>
+                    </div>
+
+                </div><!-- /right col -->
+            </div><!-- /body -->
+        </div><!-- /paper -->
+    </div>
+
+    <script>
+        // sync theme from portfolio
+        (function () {
+            const saved = localStorage.getItem('sm-theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', saved);
+            const icon = document.getElementById('themeIcon');
+            if (icon) icon.className = saved === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+        })();
+
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('sm-theme', next);
+            const icon = document.getElementById('themeIcon');
+            if (icon) icon.className = next === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+        }
+    </script>
+</body>
+
+</html>
